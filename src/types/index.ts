@@ -18,7 +18,23 @@ export interface Column<T> {
 }
 
 export interface MarketUpdate {
-  id: string;
-  text: string;
-  color: 'red' | 'yellow' | 'blue';
+  id: string
+  text: string
+  color: 'red' | 'yellow' | 'blue'
+}
+
+export interface Account {
+  id: string
+  name: string
+  type: string
+  line: string
+  broker: string
+  renewalDate: string
+  premium: string
+  ratedPremium: string
+  lossRatio: number
+  appetite: 'High' | 'Medium' | 'Cautious'
+  status: 'Active' | 'Under review'
+  triage: number
+  winnability: string
 }

@@ -1,12 +1,17 @@
 import { Card } from '../components/ui/Card'
 import { StatusBadge } from '../components/ui/StatusBadge'
 import { Table } from '../components/ui/Table'
-import type { Column, WorkTask } from '../types'
+import type { Account, Column, WorkTask } from '../types'
 import dashboardDataRaw from '../mock/dashboard.json'
+import accountsDataRaw from '../mock/accounts.json'
 import { GoalIndicator } from '../components/dashboard/GoalIndicator'
 import { MarketIntelligence } from '../components/dashboard/MarketIntelligence'
+import { LossRatioBadge } from '../components/ui/LossRatioBadge'
+import { AppetiteBadge } from '../components/ui/AppetiteBadge'
+import { useNavigate } from 'react-router-dom'
 
 const dashboardData = dashboardDataRaw as WorkTask[]
+const accountsData = accountsDataRaw as Account[]
 
 const columns: Column<WorkTask>[] = [
   {
@@ -42,6 +47,51 @@ const columns: Column<WorkTask>[] = [
   },
 ]
 
+const accountColumns: Column<Account>[] = [
+  {
+    header: 'Account Name / Type',
+    accessor: (acc) => (
+      <div>
+        <div className="font-medium text-white">{acc.name}</div>
+        <div className="text-[11px] text-gray-500">{acc.type}</div>
+      </div>
+    ),
+  },
+  { header: 'Line', accessor: 'line' },
+  { header: 'Broker', accessor: 'broker' },
+  { header: 'Renewal Date', accessor: 'renewalDate' },
+  {
+    header: 'Premium',
+    accessor: (acc) => <span className="text-blue-400 font-semibold">{acc.premium}</span>,
+  },
+  { header: 'Loss Ratio', accessor: (acc) => <LossRatioBadge value={acc.lossRatio} /> },
+  { header: 'Appetite', accessor: (acc) => <AppetiteBadge level={acc.appetite} /> },
+  {
+    header: 'Status',
+    accessor: (acc) => (
+      <div className="flex items-center gap-1.5">
+        <div
+          className={`w-1.5 h-1.5 rounded-full ${acc.status === 'Active' ? 'bg-green-500' : 'bg-yellow-500'}`}
+        />
+        <span className="text-xs">{acc.status}</span>
+      </div>
+    ),
+  },
+  {
+    header: 'Winnability',
+    accessor: (acc) => (
+      <div className="flex items-center gap-2">
+        <div className="flex gap-0.5">
+          {[1, 2, 3, 4].map((i) => (
+            <div key={i} className="w-1.5 h-1.5 rounded-full bg-blue-500" />
+          ))}
+        </div>
+        <span className="text-[11px] text-blue-400 whitespace-nowrap">{acc.winnability}</span>
+      </div>
+    ),
+  },
+]
+
 const actionNames = [
   { id: '1', name: 'New Submission' },
   { id: '2', name: 'Quote Builder' },
@@ -50,21 +100,23 @@ const actionNames = [
 ]
 
 export const Dashboard = () => {
+  const navigate = useNavigate()
+
   return (
-    <div className="p-6 max-w-[1600px] mx-auto space-y-6">
+    <div className="p-6 max-w-[1600px] mx-auto">
       <header className="flex justify-between items-center mb-8">
         <h1 className="text-2xl font-bold">Hi Arthur, welcome! You have 12 open tasks.</h1>
       </header>
 
       <div className="grid grid-cols-12 gap-6">
-        <div className="col-span-12 lg:col-span-8 space-y-6">
+        <div className="col-span-12 lg:col-span-8">
           <Card title="Work Queue">
-            <div className="flex gap-4 mb-4 border-b border-gray-800 pb-2">
-              <button className="text-blue-500 border-b border-blue-500 pb-2">
+            <div className="flex gap-2 mb-4 border-b border-gray-800 pb-2">
+              <button className="bg-blue-500 px-4 py-1 rounded-3xl">
                 Assigned to me (12)
               </button>
-              <button className="text-gray-500">Pending Review (8)</button>
-              <button className="text-gray-500">Referrals (3)</button>
+              <button className="bg-gray-950 px-4 py-1 rounded-3xl">Pending Review (8)</button>
+              <button className="bg-gray-950 px-4 py-1 rounded-3xl">Referrals (3)</button>
             </div>
             <Table columns={columns} data={dashboardData} />
           </Card>
@@ -123,10 +175,29 @@ export const Dashboard = () => {
         </div>
 
         <div className="col-span-12">
-          <Card title="My accounts">
-            <div className="h-64 border border-dashed border-gray-700 flex items-center justify-center">
-              Accounts Table Placeholder
+          <Card>
+            <div className="flex gap-5 items-center mb-6">
+              <h2 className="text-xl font-bold">My accounts</h2>
+
+              <div className="flex gap-2">
+                <input
+                  type="text"
+                  placeholder="Search accounts..."
+                  className="bg-[#161b22] border border-gray-800 rounded-3xl px-3 py-1 text-xs focus:outline-none focus:ring-1 focus:ring-blue-500 w-48"
+                />
+
+                <button className="px-3 py-1 border border-blue-500 rounded-3xl text-xs text-blue-500">Filter</button>
+                <button className="px-3 py-1 border border-blue-500 rounded-3xl text-xs text-blue-500">Sort</button>
+                <button className="px-3 py-1 border border-blue-500 rounded-3xl text-xs text-blue-500">Group</button>
+                <button className="px-3 py-1 bg-blue-500 rounded-3xl text-xs font-bold">+ New</button>
+              </div>
             </div>
+
+            <Table
+              columns={accountColumns}
+              data={accountsData}
+              onRowClick={(acc) => navigate(`/account/${acc.id}`)}
+            />
           </Card>
         </div>
       </div>

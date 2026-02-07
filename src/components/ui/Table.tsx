@@ -16,11 +16,11 @@ export function Table<T extends { id: string | number }>({
     <div className="overflow-x-auto">
       <table className="w-full text-left border-collapse">
         <thead>
-          <tr className="border-b border-gray-800">
+          <tr className="bg-gray-800">
             {columns.map((col, index) => (
               <th
                 key={index}
-                className={`py-4 px-4 text-xs font-medium text-gray-500 uppercase tracking-wider ${col.className}`}
+                className={`py-2 px-4 text-xs font-medium text-gray-500 uppercase tracking-wider ${col.className}`}
               >
                 {col.header}
               </th>

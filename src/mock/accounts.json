@@ -1,0 +1,17 @@
+[
+  {
+    "id": "1",
+    "name": "NAMEX Tech Solutions",
+    "type": "Large Enterprise",
+    "line": "D&O Liability",
+    "broker": "Willis Towers",
+    "renewalDate": "04/16/2025",
+    "premium": "$2.3M",
+    "ratedPremium": "$2.8M",
+    "lossRatio": 32,
+    "appetite": "High",
+    "status": "Active",
+    "triage": 180,
+    "winnability": "Very Strong"
+  }
+]
