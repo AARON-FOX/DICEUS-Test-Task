@@ -78,6 +78,14 @@ const accountColumns: Column<Account>[] = [
     ),
   },
   {
+    header: 'Triage',
+    accessor: (acc) => (
+      <span className="px-2 py-0.5 border border-blue-500/50 rounded-3xl text-blue-400 text-[10px]">
+        {acc.triage}
+      </span>
+    )
+  },
+  {
     header: 'Winnability',
     accessor: (acc) => (
       <div className="flex items-center gap-2">
@@ -89,6 +97,11 @@ const accountColumns: Column<Account>[] = [
         <span className="text-[11px] text-blue-400 whitespace-nowrap">{acc.winnability}</span>
       </div>
     ),
+  },
+  {
+    header: '',
+    accessor: () => <button className="text-gray-500 hover:text-white">ⓘ</button>,
+    className: 'text-right',
   },
 ]
 
@@ -104,7 +117,7 @@ export const Dashboard = () => {
 
   return (
     <div className="p-6 max-w-[1600px] mx-auto">
-      <header className="flex justify-between items-center mb-8">
+      <header className="mb-8">
         <h1 className="text-2xl font-bold">Hi Arthur, welcome! You have 12 open tasks.</h1>
       </header>
 
@@ -122,7 +135,7 @@ export const Dashboard = () => {
           </Card>
         </div>
 
-        <div className="col-span-12 lg:col-span-4 space-y-6">
+        <div className='col-span-12 lg:col-span-2'>
           <Card title="Portfolio goals">
             <GoalIndicator
               label="Portfolio Loss Ratio Target"
@@ -158,7 +171,9 @@ export const Dashboard = () => {
               type="simple"
             />
           </Card>
+        </div>
 
+        <div className="col-span-12 lg:col-span-2 space-y-3">
           <Card title="Quick actions">
             <div className="flex flex-col gap-3">
               {actionNames.map((action) => (

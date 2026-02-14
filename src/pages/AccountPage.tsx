@@ -109,8 +109,6 @@ export const AccountPage = () => {
           </Card>
         </div>
       </div>
-
-      {/* Здесь будут Winnability, Communication и т.д. */}
     </div>
   )
 }

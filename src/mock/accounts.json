@@ -13,5 +13,20 @@
     "status": "Active",
     "triage": 180,
     "winnability": "Very Strong"
+  },
+  {
+    "id": "2",
+    "name": "Alliance Healthcare Systems",
+    "type": "Mid Market",
+    "line": "Medical Malpractice",
+    "broker": "Aon Risk",
+    "renewalDate": "06/30/2025",
+    "premium": "$1.7M",
+    "ratedPremium": "$1.9M",
+    "lossRatio": 38,
+    "appetite": "Medium",
+    "status": "Under review",
+    "triage": 165,
+    "winnability": "Strong"
   }
 ]
