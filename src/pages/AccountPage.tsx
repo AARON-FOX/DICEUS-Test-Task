@@ -1,9 +1,9 @@
-import { useParams, Link } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { Card } from '../components/ui/Card'
 import { AccountStatus } from '../components/accounts/AccountStatus'
 
 export const AccountPage = () => {
-  const { id } = useParams<{ id: string }>()
+  // const { id } = useParams<{ id: string }>()
 
   return (
     <div className="p-6 max-w-[1600px] mx-auto space-y-6">
